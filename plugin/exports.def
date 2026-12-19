@@ -1,0 +1,3 @@
+LIBRARY "_gearlens.dll"
+EXPORTS
+    luaopen__gearlens
