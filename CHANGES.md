@@ -10,8 +10,9 @@ told apart. InfoGear's own history (and GearInfo's, before it) is below.
   zone-in is seen, a minute after zoning out). The hover box goes with it; a docked window stays put, as in a cutscene.
   `cutscene_check()` in `Extras.lua`, flags set in `incoming_chunk` (`GearLens.lua`).
 * **On GitHub:** [github.com/Valdimar/GearLens](https://github.com/Valdimar/GearLens), with the addon's files at the
-  top of the repo. GitHub's Download ZIP gives a `GearLens-main` folder, which has to be renamed `GearLens`. The DLL
-  isn't in the repo (`libs/PUT-DLL-HERE.txt`): build it from `plugin/` as before.
+  top of the repo. GitHub's Download ZIP gives a `GearLens-main` folder, which has to be renamed `GearLens`. Since
+  2026-12-23 the repo also has the ready-built `libs/_gearlens.dll` (Valdimar's build of nui 1.2.10, 691,200 bytes),
+  so users don't have to build it; `plugin/` is still there to build it yourself.
 * **Update check** is back (`update_check.lua`, the same as GearGrid's): a few seconds after login it reads
   `_addon.version` from `GearLens.lua` on GitHub and always says the result (up to date, UPDATE AVAILABLE, newer than
   GitHub, couldn't check). Like every other automatic line, `//gl chat off` silences it.

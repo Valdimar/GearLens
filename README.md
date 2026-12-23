@@ -11,8 +11,9 @@ changed.
 ## Coming from InfoGear
 
 * **Install:** get it from [github.com/Valdimar/GearLens](https://github.com/Valdimar/GearLens) (Code > Download ZIP).
-  The zip's folder is called `GearLens-main`: put it in `Windower4/addons/` and rename it `GearLens`. Build the DLL
-  (below; `libs/` comes without it), then `//lua load gearlens`.
+  The zip's folder is called `GearLens-main`: put it in `Windower4/addons/` and rename it `GearLens`, then
+  `//lua load gearlens`. The DLL comes with it (`libs/_gearlens.dll`), so there's nothing to build. **Updating:**
+  `//lua unload gearlens` before copying the new files in, or Windows refuses to replace the DLL ("access denied").
 * **Don't load InfoGear and GearLens together.** Both send `gs c gearinfo` to Gearswap and track the same things.
   Unload InfoGear first (`//lua unload infogear`), and take it out of your Windower `init.txt` if it loads there.
 * **Your setup comes with you:** the first time a character loads GearLens, its InfoGear files are copied from
@@ -104,7 +105,8 @@ the addon; saved per character).
 ### Building the DLL
 
 nui is a C++ library, compiled into this addon's own DLL, `libs/_gearlens.dll`, which is the only extra file it
-needs (no installer, nothing shared with other addons). The source is `plugin/`: `GearLensModule.cpp` (20 lines),
+needs (no installer, nothing shared with other addons). **The GitHub repo includes a ready-built DLL**, so you only
+need this if you'd rather build it yourself or change `plugin/`. The source is `plugin/`: `GearLensModule.cpp` (20 lines),
 `exports.def`, `build.sh` / `build.bat`, and `plugin/nui/`, an unchanged copy of nui 1.2.10 (BSD 3-Clause,
 `plugin/NUI-LICENSE`). You need MinGW-w64 for **32-bit** Windows (the game is 32-bit).
 
