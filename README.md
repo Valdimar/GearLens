@@ -1,4 +1,4 @@
-# GearLens v1.22
+# GearLens v1.23
 
 GearLens is **InfoGear redrawn with [nui](https://github.com/jintawk/nui)**: the same numbers, cards and commands,
 drawn with the game's own windows, fonts, gauges and item icons. It began as InfoGear 2.0 and became its own addon so
@@ -6,7 +6,7 @@ the two can be told apart. InfoGear itself is a patched and restructured fork of
 (https://github.com/sebyg666/GearInfo), based on GearInfo 1.7.2.9. See CHANGES.md for everything that was fixed or
 changed.
 
-**Author:** Valdimar @ Phoenix  **Version:** 1.22 (test version)  **Commands:** `//gl`, `//gearlens`
+**Author:** Valdimar @ Phoenix  **Version:** 1.23  **Commands:** `//gl`, `//gearlens`
 
 ## Coming from InfoGear
 
@@ -23,7 +23,8 @@ changed.
 * **Commands** are the same with `//gl` instead of `//ig` (`//gl show da`, `//gl why dt`, `//gl snap tp`...).
 * **The Gearswap command is still `gs c gearinfo ...`**, so your Gearswap files work unchanged.
 * GearLens has its own `data/` folder. **Update check (1.22):** a few seconds after you log in it reads the version
-  on GitHub and says in chat whether you're up to date or an update is out (with `//gl chat off` it says nothing).
+  on GitHub and says in chat whether you're up to date or an update is out. With `//gl chat off` only the UPDATE AVAILABLE line
+  still shows (1.23).
 
 ![GearLens](docs/banner.png)
 
@@ -75,7 +76,7 @@ own art, read from your install:
   is inside nui.)
 * Drag it, lock it (`//gl lock`), and it hides in cutscenes, as before. Clicks on the panel don't reach the game.
 * **Zoning (1.22):** the panel disappears as soon as you start to zone and comes back a few seconds after you arrive
-  (a docked window like Attainment stays put meanwhile, as in a cutscene).
+  (Attainment, docked or not, hides while zoning by itself too).
 * **Show / hide (1.12):** `//gl hide` hides the whole panel and `//gl show` brings it back; `//gl toggle` flips it.
   It's saved per character, so a hidden panel stays hidden after a reload (chat says so when GearLens loads).
   GearLens keeps tracking while hidden (Gearswap updates, snapshots and `//gl why` work as usual), and a docked
@@ -191,7 +192,7 @@ command suggests the closest one. Old spellings still work (`//gl s wstp`, `//gl
 | `//gl rank [number]` | Your Unity rank (for Unity gear). |
 | `//gl parse` | Read all your gear again (after changing Unity rank). |
 | `//gl reload` | Reload GearLens, keeping party and buffs. (also `r`) |
-| `//gl chat [on\|off]` | Off: GearLens writes nothing to chat by itself (songs, rolls, food, load messages, warnings...); everything is still counted, and replies to your `//gl` commands still show. Saved per character. |
+| `//gl chat [on\|off]` | Off: GearLens writes nothing to chat by itself (songs, rolls, food, load messages, warnings...); everything is still counted, and replies to your `//gl` commands and the UPDATE AVAILABLE line still show. Saved per character. |
 | `//gl debug [on\|off]` | Debug messages. |
 | `//gl help [topic\|command]` | This list; e.g. //gl help buffs, //gl help show. (also `?`) |
 
@@ -364,6 +365,6 @@ the only art is `textures/cards/card.png` and `textures/cards/panel.png`.
 
   ```
   [GearLens] Loaded profile layout for Valdimar.
-  [GearLens] Author: Valdimar @ Phoenix 1.22, based on InfoGear and GearInfo by Sebyg666
+  [GearLens] Author: Valdimar @ Phoenix 1.23, based on InfoGear and GearInfo by Sebyg666
   ```
 * At the top of `Layouts.lua`: `card_columns` (4, the default for `//gl columns`), `card_caption_size` / `card_value_size` (fonts), `card_order`, `card_caption_colors` and `card_alert` (the over-cap red).

@@ -237,8 +237,11 @@ local function field_buff_sources()
 				local pick = settings.player[fb.setting]
 				if not pick or pick == '' or not fb.options[pick] then
 					if not field_warned[id] then
-						if chat_on() then say(fb.name .. ' is on: tell GearLens which bonus you picked with //gl ' .. fb.setting .. ' regen|refresh|food') end
-						field_warned[id] = true
+						-- (1.23) only marked as shown once it really is, so //gl chat on brings it back
+						if chat_on() then
+							say(fb.name .. ' is on: tell GearLens which bonus you picked with //gl ' .. fb.setting .. ' regen|refresh|food')
+							field_warned[id] = true
+						end
 					end
 					stats = {}
 				else

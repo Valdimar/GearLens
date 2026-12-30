@@ -3,6 +3,15 @@
 GearLens is InfoGear 1.33 redrawn with nui. It started as InfoGear 2.0 and was renamed so the two addons can be
 told apart. InfoGear's own history (and GearInfo's, before it) is below.
 
+## GearLens 1.23 – chat-off fixes
+
+* **UPDATE AVAILABLE always shows**, even with `//gl chat off`, so a new release on GitHub isn't missed. The other
+  update-check lines (up to date, couldn't check...) still follow `//gl chat`.
+* Fix: with `//gl chat off`, the Sanction / Sigil "tell GearLens which bonus you picked" reminder was marked as shown
+  without being shown, so after `//gl chat on` it didn't come back until a reload. Now it shows the next time it applies.
+* README: Attainment hides by itself while zoning (since its 1.7), docked to GearLens or not; the 1.22 note said a docked
+  window stays put. "(test version)" is gone from the version line.
+
 ## GearLens 1.22 – zoning, GitHub
 
 * **The panel disappears when you zone:** it hides at the zone-out packet (0x00B), so it's gone for the whole loading

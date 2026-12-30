@@ -51,8 +51,12 @@ function M.check(opts)
     if checked then return end
     checked = true
 
-    local function say(color, text)
+    local function say(color, text, always)
+        -- (GearLens 1.23) always = shown even with //gl chat off (the UPDATE AVAILABLE line)
+        local was = command_reply
+        if always then command_reply = true end
         windower.add_to_chat(color, ('[%s] %s'):format(opts.name, text))
+        command_reply = was
     end
 
     local ok, https = pcall(require, 'ssl.https')
@@ -69,7 +73,7 @@ function M.check(opts)
         say(M.color, "Couldn't check for updates (GitHub didn't answer). Try again with a reload.")
     elseif M.is_newer(latest, opts.version) then
         say(167, ('UPDATE AVAILABLE: version %s is out (you have %s). Get it from %s')
-            :format(latest, opts.version, opts.page))
+            :format(latest, opts.version, opts.page), true)
     elseif M.is_newer(opts.version, latest) then
         say(M.color, ('Version %s is newer than GitHub (%s), so it hasn\'t been released yet.')
             :format(opts.version, latest))
