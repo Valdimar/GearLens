@@ -76,11 +76,11 @@ own art, read from your install:
   is inside nui.)
 * Drag it, lock it (`//gl lock`), and it hides in cutscenes, as before. Clicks on the panel don't reach the game.
 * **Zoning (1.22):** the panel disappears as soon as you start to zone and comes back a few seconds after you arrive
-  (Attainment, docked or not, hides while zoning by itself too).
+  (Attainment hides while zoning too; docked to GearLens, Attainment 1.35+ also hides whenever the panel does).
 * **Show / hide (1.12):** `//gl hide` hides the whole panel and `//gl show` brings it back; `//gl toggle` flips it.
   It's saved per character, so a hidden panel stays hidden after a reload (chat says so when GearLens loads).
   GearLens keeps tracking while hidden (Gearswap updates, snapshots and `//gl why` work as usual), and a docked
-  window like Attainment stays where it is, as in a cutscene. To turn cards off, name them: `//gl hide da`, or
+  Attainment (1.35 or newer) hides with the panel and comes back with it. To turn cards off, name them: `//gl hide da`, or
   `//gl hide all` for every card.
 * **Grow up (1.15):** `//gl grow up` keeps the panel's bottom edge where it is, so it grows and shrinks upward when
   cards come and go (a job change, `//gl show`, columns, scale). Handy when it sits low on the screen or something is
